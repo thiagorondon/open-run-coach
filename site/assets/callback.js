@@ -7,26 +7,26 @@
   const title = document.getElementById("title");
   const message = document.getElementById("message");
   if (query.has("error")) {
-    title.textContent = "Autorização não concluída";
-    message.textContent = "Nenhuma conta foi conectada por esta página. Inicie novamente pelo programa local quando desejar.";
+    title.textContent = "Authorization not completed";
+    message.textContent = "No account was connected by this page. Start again from the local program when you are ready.";
     return;
   }
   if (query.getAll("code").length !== 1 || !query.get("code") || query.getAll("state").length !== 1 || !query.get("state")) {
-    message.textContent = "Inicie com orc garmin connect no computador. Abra a URL fornecida e autorize diretamente na Garmin.";
+    message.textContent = "Run orc garmin connect on your computer. Open the provided URL and authorize directly through Garmin.";
     return;
   }
-  title.textContent = "Retorno recebido da Garmin";
-  message.textContent = "Falta concluir no programa local. Esta página ainda não comprova que a conexão foi ativada.";
+  title.textContent = "Callback received from Garmin";
+  message.textContent = "Finish in the local program. This page does not yet confirm that the connection is active.";
   document.getElementById("result").hidden = false;
   document.getElementById("callback").value = original;
   document.getElementById("copy").addEventListener("click", async () => {
     const feedback = document.getElementById("copy-status");
     try {
       await navigator.clipboard.writeText(original);
-      feedback.textContent = "Copiado. Cole no prompt privado do terminal.";
+      feedback.textContent = "Copied. Paste into the private terminal prompt.";
     } catch {
       document.getElementById("callback").select();
-      feedback.textContent = "Selecione e copie o endereço do campo acima.";
+      feedback.textContent = "Select and copy the address from the field above.";
     }
   });
 })();
