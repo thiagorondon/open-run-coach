@@ -1,0 +1,78 @@
+{
+  "coach": "helena",
+  "date": "2026-12-07",
+  "distance_upper_m": 6040.0,
+  "estimated_meters": 5369.23,
+  "estimated_seconds": 2040.0,
+  "id": "w-1deb1b6b27758c05",
+  "name": "400 m intervals",
+  "parameters": {
+    "repetitions": 4
+  },
+  "provenance": {
+    "coach_hash": "2333c770ec59a345",
+    "engine": "0.1.0",
+    "evidence": [
+      "HIIT-2017"
+    ],
+    "profile_hash": "916b5dae07f66aa5",
+    "rule_type": "coach_heuristic",
+    "template_hash": "0e4eca73ae614e10"
+  },
+  "quality": true,
+  "reasons": [],
+  "schema_version": 1,
+  "steps": [
+    {
+      "duration_type": "time",
+      "intensity": "warmup",
+      "kind": "step",
+      "name": "Warm up",
+      "pace": {
+        "fast_s_km": 360.0,
+        "slow_s_km": 420.0
+      },
+      "value": 600,
+      "zone": "easy"
+    },
+    {
+      "duration_type": "distance",
+      "intensity": "active",
+      "kind": "step",
+      "name": "Run",
+      "pace": {
+        "fast_s_km": 290.0,
+        "slow_s_km": 310.0
+      },
+      "value": 400,
+      "zone": "interval"
+    },
+    {
+      "duration_type": "time",
+      "intensity": "recovery",
+      "kind": "step",
+      "name": "Recover",
+      "pace": null,
+      "value": 120,
+      "zone": "open"
+    },
+    {
+      "count": 4,
+      "kind": "repeat",
+      "start": 1
+    },
+    {
+      "duration_type": "time",
+      "intensity": "cooldown",
+      "kind": "step",
+      "name": "Cool down",
+      "pace": {
+        "fast_s_km": 360.0,
+        "slow_s_km": 420.0
+      },
+      "value": 480,
+      "zone": "easy"
+    }
+  ],
+  "template": "interval-400"
+}

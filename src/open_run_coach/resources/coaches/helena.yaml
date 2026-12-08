@@ -1,0 +1,22 @@
+# Author: Thiago Rondon
+id: helena
+name: Helena
+title: The Balanced Coach
+version: 1
+style: Acolhedora; equilíbrio e consistência.
+methodology: polarized-inspired
+distribution:
+  easy: 0.8
+  moderate: 0.05
+  hard: 0.15
+quality_template: interval-400
+long_fraction: 0.4
+volume_factor: 1
+beginner_only_easy: false
+preferred_workouts:
+- easy-run
+- interval-400
+- long-run
+evidence:
+- SEILER-2006
+- HIIT-2017

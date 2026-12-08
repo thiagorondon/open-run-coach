@@ -1,0 +1,32 @@
+# Author: Thiago Rondon
+id: threshold-3x8
+name: Threshold 3 x 8 min
+version: 1
+quality: true
+parameters: {}
+steps:
+- name: Warm up
+  duration_type: time
+  value: 600
+  zone: easy
+  intensity: warmup
+- repeat: 3
+  steps:
+  - name: Threshold
+    duration_type: time
+    value: 480
+    zone: threshold
+    intensity: active
+  - name: Recover
+    duration_type: time
+    value: 120
+    zone: open
+    intensity: recovery
+- name: Cool down
+  duration_type: time
+  value: 480
+  zone: easy
+  intensity: cooldown
+evidence:
+- HIIT-2017
+limitations: Estrutura e ritmos são heurísticas iniciais, não prescrições universais.

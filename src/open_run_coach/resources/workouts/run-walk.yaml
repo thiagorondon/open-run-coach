@@ -1,0 +1,26 @@
+# Author: Thiago Rondon
+id: run-walk
+name: Run walk
+version: 1
+quality: false
+parameters:
+  repetitions:
+    default: 6
+    min: 1
+    max: 8
+steps:
+- repeat: $repetitions
+  steps:
+  - name: Easy run
+    duration_type: time
+    value: 180
+    zone: easy
+    intensity: active
+  - name: Walk
+    duration_type: time
+    value: 120
+    zone: open
+    intensity: recovery
+evidence:
+- LOAD-2025
+limitations: Estrutura e ritmos são heurísticas iniciais, não prescrições universais.

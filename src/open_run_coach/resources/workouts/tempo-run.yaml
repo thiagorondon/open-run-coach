@@ -1,0 +1,29 @@
+# Author: Thiago Rondon
+id: tempo-run
+name: Tempo run
+version: 1
+quality: true
+parameters:
+  duration_s:
+    default: 900
+    min: 300
+    max: 1500
+steps:
+- name: Warm up
+  duration_type: time
+  value: 600
+  zone: easy
+  intensity: warmup
+- name: Tempo
+  duration_type: time
+  value: $duration_s
+  zone: threshold
+  intensity: active
+- name: Cool down
+  duration_type: time
+  value: 480
+  zone: easy
+  intensity: cooldown
+evidence:
+- HIIT-2017
+limitations: Estrutura e ritmos são heurísticas iniciais, não prescrições universais.

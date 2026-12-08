@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "version": {
+      "const": 1
+    },
+    "quality": {
+      "type": "boolean"
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "default": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 100000
+          },
+          "min": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 100000
+          },
+          "max": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 100000
+          }
+        },
+        "required": [
+          "default",
+          "min",
+          "max"
+        ]
+      }
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "duration_type": {
+                "enum": [
+                  "time",
+                  "distance"
+                ]
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 100000
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\$[a-z_]+$"
+                  }
+                ]
+              },
+              "zone": {
+                "enum": [
+                  "easy",
+                  "recovery",
+                  "steady",
+                  "threshold",
+                  "interval",
+                  "race",
+                  "open"
+                ]
+              },
+              "intensity": {
+                "enum": [
+                  "warmup",
+                  "cooldown",
+                  "active",
+                  "recovery",
+                  "rest"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "duration_type",
+              "value",
+              "zone",
+              "intensity"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "repeat": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 100000
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\$[a-z_]+$"
+                  }
+                ]
+              },
+              "steps": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 300
+                    },
+                    "duration_type": {
+                      "enum": [
+                        "time",
+                        "distance"
+                      ]
+                    },
+                    "value": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 1,
+                          "maximum": 100000
+                        },
+                        {
+                          "type": "string",
+                          "pattern": "^\\$[a-z_]+$"
+                        }
+                      ]
+                    },
+                    "zone": {
+                      "enum": [
+                        "easy",
+                        "recovery",
+                        "steady",
+                        "threshold",
+                        "interval",
+                        "race",
+                        "open"
+                      ]
+                    },
+                    "intensity": {
+                      "enum": [
+                        "warmup",
+                        "cooldown",
+                        "active",
+                        "recovery",
+                        "rest"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "duration_type",
+                    "value",
+                    "zone",
+                    "intensity"
+                  ]
+                },
+                "minItems": 1,
+                "maxItems": 5
+              }
+            },
+            "required": [
+              "repeat",
+              "steps"
+            ]
+          }
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 20
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+      },
+      "minItems": 1
+    },
+    "limitations": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "version",
+    "quality",
+    "parameters",
+    "steps",
+    "evidence",
+    "limitations"
+  ],
+  "$comment": "Author: Thiago Rondon"
+}

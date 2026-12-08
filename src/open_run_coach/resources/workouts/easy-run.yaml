@@ -1,0 +1,19 @@
+# Author: Thiago Rondon
+id: easy-run
+name: Easy run
+version: 1
+quality: false
+parameters:
+  duration_s:
+    default: 1800
+    min: 300
+    max: 3000
+steps:
+- name: Easy
+  duration_type: time
+  value: $duration_s
+  zone: easy
+  intensity: active
+evidence:
+- SEILER-2006
+limitations: Estrutura e ritmos são heurísticas iniciais, não prescrições universais.

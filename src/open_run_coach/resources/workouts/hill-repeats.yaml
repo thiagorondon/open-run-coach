@@ -1,0 +1,33 @@
+# Author: Thiago Rondon
+id: hill-repeats
+name: Hill repeats by effort
+version: 1
+quality: true
+parameters: {}
+steps:
+- name: Warm up
+  duration_type: time
+  value: 600
+  zone: easy
+  intensity: warmup
+- repeat: 6
+  steps:
+  - name: Hill RPE 7
+    duration_type: time
+    value: 30
+    zone: open
+    intensity: active
+  - name: Walk down
+    duration_type: time
+    value: 120
+    zone: open
+    intensity: recovery
+- name: Cool down
+  duration_type: time
+  value: 480
+  zone: easy
+  intensity: cooldown
+evidence:
+- HIIT-2017
+limitations: Sem alvo de pace em subida; RPE 7/10, terreno e retorno seguro precisam
+  ser avaliados pelo corredor.

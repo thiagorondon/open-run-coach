@@ -1,0 +1,25 @@
+name: Bug report
+description: Report a reproducible issue using synthetic data
+body:
+  - type: markdown
+    attributes:
+      value: "Do not attach personal FITs, health data, tokens, passwords or authorization callback URLs."
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the command and synthetic inputs needed to reproduce.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS, Python and Open Run Coach version
+    validations:
+      required: true

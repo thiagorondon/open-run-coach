@@ -1,0 +1,16 @@
+# Author: Thiago Rondon
+id: taper-run
+name: Short pre-race easy run
+version: 1
+quality: false
+parameters: {}
+steps:
+- name: Short easy
+  duration_type: time
+  value: 1200
+  zone: easy
+  intensity: active
+evidence:
+- TAPER-2023
+limitations: Módulo curto isolado; não implementa estratégia completa de taper nem
+  sobrecarga prévia.

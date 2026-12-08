@@ -1,0 +1,244 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "start",
+    "weeks",
+    "workouts",
+    "limitations"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^p-[a-f0-9]{16}$"
+    },
+    "start": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "weeks": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12
+    },
+    "workouts": {
+      "type": "array",
+      "items": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": 1
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "template": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "coach": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "quality": {
+            "type": "boolean"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "const": "step"
+                    },
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 300
+                    },
+                    "duration_type": {
+                      "enum": [
+                        "time",
+                        "distance"
+                      ]
+                    },
+                    "value": {
+                      "type": "number",
+                      "minimum": 1,
+                      "maximum": 100000
+                    },
+                    "zone": {
+                      "enum": [
+                        "easy",
+                        "recovery",
+                        "steady",
+                        "threshold",
+                        "interval",
+                        "race",
+                        "open"
+                      ]
+                    },
+                    "intensity": {
+                      "enum": [
+                        "warmup",
+                        "cooldown",
+                        "active",
+                        "recovery",
+                        "rest"
+                      ]
+                    },
+                    "pace": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "fast_s_km": {
+                              "type": "number",
+                              "minimum": 100,
+                              "maximum": 1800
+                            },
+                            "slow_s_km": {
+                              "type": "number",
+                              "minimum": 100,
+                              "maximum": 1800
+                            }
+                          },
+                          "required": [
+                            "fast_s_km",
+                            "slow_s_km"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "name",
+                    "duration_type",
+                    "value",
+                    "zone",
+                    "intensity",
+                    "pace"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "const": "repeat"
+                    },
+                    "start": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 49
+                    },
+                    "count": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 30
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "start",
+                    "count"
+                  ]
+                }
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 50
+          },
+          "estimated_seconds": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 100000
+          },
+          "estimated_meters": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 100000
+          },
+          "distance_upper_m": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 100000
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            }
+          },
+          "provenance": {
+            "type": "object"
+          },
+          "parameters": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "schema_version",
+          "id",
+          "date",
+          "name",
+          "template",
+          "coach",
+          "quality",
+          "steps",
+          "estimated_seconds",
+          "estimated_meters",
+          "distance_upper_m",
+          "reasons",
+          "provenance",
+          "parameters"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 60
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "pending_sessions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "date",
+          "weekday",
+          "requested_session",
+          "status"
+        ]
+      }
+    }
+  },
+  "$comment": "Author: Thiago Rondon"
+}

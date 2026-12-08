@@ -1,0 +1,19 @@
+# Author: Thiago Rondon
+id: recovery-run
+name: Recovery run
+version: 1
+quality: false
+parameters:
+  duration_s:
+    default: 1200
+    min: 300
+    max: 1800
+steps:
+- name: Recovery
+  duration_type: time
+  value: $duration_s
+  zone: recovery
+  intensity: active
+evidence:
+- SEILER-2006
+limitations: Estrutura e ritmos são heurísticas iniciais, não prescrições universais.

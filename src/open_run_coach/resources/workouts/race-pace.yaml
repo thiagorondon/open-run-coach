@@ -1,0 +1,26 @@
+# Author: Thiago Rondon
+id: race-pace
+name: Validated 5 km reference pace
+version: 1
+quality: true
+parameters: {}
+steps:
+- name: Warm up
+  duration_type: time
+  value: 600
+  zone: easy
+  intensity: warmup
+- name: 5k reference
+  duration_type: time
+  value: 600
+  zone: race
+  intensity: active
+- name: Cool down
+  duration_type: time
+  value: 480
+  zone: easy
+  intensity: cooldown
+evidence:
+- HIIT-2017
+limitations: Somente pace de um 5 km recente; não converte metas de meia maratona
+  em ritmos.

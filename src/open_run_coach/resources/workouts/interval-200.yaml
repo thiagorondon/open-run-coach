@@ -1,0 +1,36 @@
+# Author: Thiago Rondon
+id: interval-200
+name: 200 m intervals
+version: 1
+quality: true
+parameters:
+  repetitions:
+    default: 6
+    min: 2
+    max: 8
+steps:
+- name: Warm up
+  duration_type: time
+  value: 600
+  zone: easy
+  intensity: warmup
+- repeat: $repetitions
+  steps:
+  - name: Run
+    duration_type: distance
+    value: 200
+    zone: interval
+    intensity: active
+  - name: Recover
+    duration_type: time
+    value: 120
+    zone: open
+    intensity: recovery
+- name: Cool down
+  duration_type: time
+  value: 480
+  zone: easy
+  intensity: cooldown
+evidence:
+- HIIT-2017
+limitations: Estrutura e ritmos são heurísticas iniciais, não prescrições universais.

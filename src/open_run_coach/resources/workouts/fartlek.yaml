@@ -1,0 +1,32 @@
+# Author: Thiago Rondon
+id: fartlek
+name: Fartlek
+version: 1
+quality: true
+parameters: {}
+steps:
+- name: Warm up
+  duration_type: time
+  value: 600
+  zone: easy
+  intensity: warmup
+- repeat: 6
+  steps:
+  - name: Fast
+    duration_type: time
+    value: 60
+    zone: interval
+    intensity: active
+  - name: Easy
+    duration_type: time
+    value: 120
+    zone: easy
+    intensity: active
+- name: Cool down
+  duration_type: time
+  value: 480
+  zone: easy
+  intensity: cooldown
+evidence:
+- HIIT-2017
+limitations: Estrutura e ritmos são heurísticas iniciais, não prescrições universais.

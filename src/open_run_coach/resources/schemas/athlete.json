@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "age": {
+      "type": "integer",
+      "minimum": 18,
+      "maximum": 100
+    },
+    "coach": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "goal": {
+      "enum": [
+        "5k",
+        "10k",
+        "half-marathon",
+        "fitness"
+      ]
+    },
+    "days_per_week": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 5
+    },
+    "weekly_km": {
+      "type": "number",
+      "minimum": 2,
+      "maximum": 150
+    },
+    "longest_run_m": {
+      "type": "number",
+      "minimum": 500,
+      "maximum": 50000
+    },
+    "baseline_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "experience": {
+      "enum": [
+        "beginner",
+        "trained"
+      ]
+    },
+    "pain": {
+      "enum": [
+        "none",
+        "mild",
+        "moderate",
+        "severe"
+      ]
+    },
+    "recent_5k": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "distance_m": {
+              "const": 5000
+            },
+            "time_s": {
+              "type": "number",
+              "minimum": 600,
+              "maximum": 5400
+            },
+            "date": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            }
+          },
+          "required": [
+            "distance_m",
+            "time_s",
+            "date"
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "name",
+    "age",
+    "coach",
+    "goal",
+    "days_per_week",
+    "weekly_km",
+    "longest_run_m",
+    "baseline_date",
+    "experience",
+    "pain",
+    "recent_5k"
+  ],
+  "$comment": "Author: Thiago Rondon"
+}

@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "version": {
+      "const": 1
+    },
+    "style": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "methodology": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "distribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "easy": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "moderate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "hard": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "easy",
+        "moderate",
+        "hard"
+      ]
+    },
+    "quality_template": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "long_fraction": {
+      "type": "number",
+      "minimum": 0.25,
+      "maximum": 0.5
+    },
+    "volume_factor": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 1
+    },
+    "beginner_only_easy": {
+      "type": "boolean"
+    },
+    "preferred_workouts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      },
+      "minItems": 1
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "title",
+    "version",
+    "style",
+    "methodology",
+    "distribution",
+    "quality_template",
+    "long_fraction",
+    "volume_factor",
+    "beginner_only_easy",
+    "preferred_workouts",
+    "evidence"
+  ],
+  "$comment": "Author: Thiago Rondon"
+}

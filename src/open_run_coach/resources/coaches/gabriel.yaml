@@ -1,0 +1,22 @@
+# Author: Thiago Rondon
+id: gabriel
+name: Gabriel
+title: The Endurance Coach
+version: 1
+style: Piramidal; paciente, explica resistência.
+methodology: pyramidal
+distribution:
+  easy: 0.8
+  moderate: 0.15
+  hard: 0.05
+quality_template: progressive-run
+long_fraction: 0.45
+volume_factor: 1
+beginner_only_easy: false
+preferred_workouts:
+- long-run
+- easy-run
+- progressive-run
+evidence:
+- SEILER-2006
+- HIIT-2017

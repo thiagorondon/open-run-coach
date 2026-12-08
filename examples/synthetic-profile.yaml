@@ -1,0 +1,16 @@
+# Author: Thiago Rondon
+schema_version: 1
+name: Synthetic Runner
+age: 35
+coach: helena
+goal: 10k
+days_per_week: 3
+weekly_km: 24
+longest_run_m: 10000
+baseline_date: '2026-12-07'
+experience: trained
+pain: none
+recent_5k:
+  distance_m: 5000
+  time_s: 1500
+  date: '2026-11-28'

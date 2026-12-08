@@ -1,0 +1,21 @@
+# Author: Thiago Rondon
+id: daniel
+name: Daniel
+title: The Foundation Coach
+version: 1
+style: Encorajador; pequenos passos e caminhada.
+methodology: foundation
+distribution:
+  easy: 1
+  moderate: 0
+  hard: 0
+quality_template: run-walk
+long_fraction: 0.35
+volume_factor: 0.75
+beginner_only_easy: true
+preferred_workouts:
+- run-walk
+- easy-run
+- recovery-run
+evidence:
+- LOAD-2025

@@ -1,0 +1,32 @@
+# Author: Thiago Rondon
+id: vo2max-4x4
+name: Aerobic intervals 4 x 4 min
+version: 1
+quality: true
+parameters: {}
+steps:
+- name: Warm up
+  duration_type: time
+  value: 600
+  zone: easy
+  intensity: warmup
+- repeat: 4
+  steps:
+  - name: Run
+    duration_type: time
+    value: 240
+    zone: interval
+    intensity: active
+  - name: Recover
+    duration_type: time
+    value: 180
+    zone: open
+    intensity: recovery
+- name: Cool down
+  duration_type: time
+  value: 480
+  zone: easy
+  intensity: cooldown
+evidence:
+- HIIT-2017
+limitations: Estrutura e ritmos são heurísticas iniciais, não prescrições universais.

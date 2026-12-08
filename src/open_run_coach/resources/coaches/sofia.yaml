@@ -1,0 +1,22 @@
+# Author: Thiago Rondon
+id: sofia
+name: Sofia
+title: The Adaptive Coach
+version: 1
+style: Pergunta por recuperação antes da carga.
+methodology: recovery-informed
+distribution:
+  easy: 0.9
+  moderate: 0.05
+  hard: 0.05
+quality_template: fartlek
+long_fraction: 0.35
+volume_factor: 0.85
+beginner_only_easy: false
+preferred_workouts:
+- recovery-run
+- easy-run
+- fartlek
+evidence:
+- SEILER-2006
+- HIIT-2017

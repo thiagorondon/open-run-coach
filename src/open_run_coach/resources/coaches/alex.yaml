@@ -1,0 +1,24 @@
+# Author: Thiago Rondon
+id: alex
+name: Alex
+title: The Speed Coach
+version: 1
+style: Direto; técnica e tiros controlados.
+methodology: interval-focused
+distribution:
+  easy: 0.75
+  moderate: 0.05
+  hard: 0.2
+quality_template: interval-400
+long_fraction: 0.35
+volume_factor: 1
+beginner_only_easy: false
+preferred_workouts:
+- interval-200
+- interval-400
+- interval-800
+- interval-1000
+- vo2max-4x4
+evidence:
+- SEILER-2006
+- HIIT-2017

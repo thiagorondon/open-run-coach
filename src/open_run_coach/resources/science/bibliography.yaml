@@ -1,0 +1,63 @@
+# Author: Thiago Rondon
+verified_on: '2026-12-07'
+verification: Bibliographic metadata and indexed abstracts checked against the primary pages below; this is not a new systematic review.
+references:
+  - id: SEILER-2006
+    title: 'Quantifying training intensity distribution in elite endurance athletes: is there evidence for an optimal distribution?'
+    authors: ['K. Stephen Seiler', 'Glenn Øvrevik Kjerland']
+    year: 2006
+    pmid: '16430681'
+    doi: 10.1111/j.1600-0838.2004.00418.x
+    url: https://pubmed.ncbi.nlm.nih.gov/16430681/
+    design: Observational intensity-distribution study
+    population: Well-trained junior cross-country skiers
+    finding: Most training was low intensity; estimates varied with quantification method.
+    limitations: Different sport and population; observational results do not prescribe a universal 80/20 split for recreational runners.
+    rules: ['Predominantly easy templates; exact coach percentages are illustrative heuristics, not enforced physiological distributions.']
+  - id: HIIT-2017
+    title: 'How does high-intensity intermittent training affect recreational endurance runners? Acute and chronic adaptations: A systematic review'
+    authors: ['Felipe García-Pinillos', 'Víctor M. Soto-Hermoso', 'Pedro A. Latorre-Román']
+    year: 2017
+    pmid: '30356547'
+    doi: 10.1016/j.jshs.2016.08.010
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6188912/
+    design: Systematic review
+    population: Recreational endurance runners; acute and training studies
+    finding: Interval training can improve endurance-related outcomes in studied runners.
+    limitations: Heterogeneous protocols and short studies; no validation of this engine's 5k pace offsets, exact repeat counts or beginner prescriptions.
+    rules: ['Work/recovery interval modules, with conservative eligibility checks.']
+  - id: FOSTER-2001
+    title: A new approach to monitoring exercise training
+    authors: ['Carl Foster et al.']
+    year: 2001
+    pmid: '11708692'
+    url: https://pubmed.ncbi.nlm.nih.gov/11708692/
+    design: Comparative monitoring study
+    population: Cycle exercise and basketball participants
+    finding: Session RPE provides a practical way to describe internal exercise load.
+    limitations: RPE times minutes is descriptive; it does not diagnose fatigue or predict individual injury. The 8/10 and 20% cutoffs are project heuristics.
+    rules: ['session_rpe_load = timer_minutes * RPE; subjective debrief.']
+  - id: LOAD-2025
+    title: How much running is too much? Identifying high-risk running sessions in a 5200-person cohort study
+    authors: ['Jesper Schuster Brandt Frandsen et al.']
+    year: 2025
+    pmid: '40623829'
+    doi: 10.1136/bjsports-2024-109380
+    url: https://bjsm.bmj.com/content/59/17/1203
+    design: Observational cohort
+    population: 5205 adult runners, predominantly men from Europe and North America
+    finding: Single-session distance spikes over 10% above the preceding 30-day longest run were associated with increased overuse injury rates.
+    limitations: Association is not causation; self-reported injuries and population selection limit generalization. A 10% ceiling cannot guarantee safety, and is not a weekly progression rule.
+    rules: ['Cap estimated session distance at 1.1 times recent longest run; baseline expires after 30 days. Open-target distance remains an estimate.']
+  - id: TAPER-2023
+    title: 'Effects of tapering on performance in endurance athletes: A systematic review and meta-analysis'
+    authors: ['Wang Z', 'Wang YT', 'Gao W', 'Zhong Y']
+    year: 2023
+    pmid: '37163550'
+    doi: 10.1371/journal.pone.0282838
+    url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0282838
+    design: Systematic review and meta-analysis
+    population: Endurance athletes across events
+    finding: Pre-competition tapering can improve time-trial performance.
+    limitations: Effects vary by sport and protocol; a standalone short easy run does not reproduce the studied taper strategies.
+    rules: ['Short taper-run library module only; no automatic race taper or pre-taper overload.']

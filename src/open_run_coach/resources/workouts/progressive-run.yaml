@@ -1,0 +1,30 @@
+# Author: Thiago Rondon
+id: progressive-run
+name: Progressive run
+version: 1
+quality: true
+parameters: {}
+steps:
+- name: Easy
+  duration_type: time
+  value: 600
+  zone: easy
+  intensity: active
+- name: Steady
+  duration_type: time
+  value: 600
+  zone: steady
+  intensity: active
+- name: Controlled
+  duration_type: time
+  value: 600
+  zone: threshold
+  intensity: active
+- name: Cool down
+  duration_type: time
+  value: 480
+  zone: easy
+  intensity: cooldown
+evidence:
+- HIIT-2017
+limitations: Estrutura e ritmos são heurísticas iniciais, não prescrições universais.

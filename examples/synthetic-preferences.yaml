@@ -1,0 +1,13 @@
+# Author: Thiago Rondon
+# Synthetic availability example; keep personal copies outside the repository.
+schema_version: 1
+preferred_running_days: [wednesday, friday, sunday]
+preferred_session_types:
+  wednesday: intervals
+  friday: easy
+  sunday: long
+max_duration_minutes:
+  wednesday: 40
+  friday: 60
+  sunday: null
+timezone: America/Sao_Paulo

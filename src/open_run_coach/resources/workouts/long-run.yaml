@@ -1,0 +1,19 @@
+# Author: Thiago Rondon
+id: long-run
+name: Long run
+version: 1
+quality: false
+parameters:
+  distance_m:
+    default: 6000
+    min: 500
+    max: 30000
+steps:
+- name: Long easy
+  duration_type: distance
+  value: $distance_m
+  zone: easy
+  intensity: active
+evidence:
+- LOAD-2025
+limitations: Estrutura e ritmos são heurísticas iniciais, não prescrições universais.

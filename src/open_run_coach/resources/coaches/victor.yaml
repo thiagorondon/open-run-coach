@@ -1,0 +1,22 @@
+# Author: Thiago Rondon
+id: victor
+name: Victor
+title: The Threshold Coach
+version: 1
+style: Analítico; esforço sustentado sem máximo.
+methodology: threshold-focused
+distribution:
+  easy: 0.75
+  moderate: 0.2
+  hard: 0.05
+quality_template: threshold-3x8
+long_fraction: 0.35
+volume_factor: 1
+beginner_only_easy: false
+preferred_workouts:
+- tempo-run
+- threshold-3x8
+- race-pace
+evidence:
+- SEILER-2006
+- HIIT-2017
